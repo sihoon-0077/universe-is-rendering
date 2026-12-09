@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK KR}
+\setsansfont{Noto Sans CJK KR}
+\setmonofont{Noto Sans Mono CJK KR}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{graphicx,booktabs,enumitem,float}
+\usepackage[font=small,labelfont=bf,labelsep=quad]{caption}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={렌더링 우주}}
+\linespread{1.3}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\frenchspacing
+\emergencystretch=3em
+\tolerance=2000
+\titleformat{\section}{\sffamily\bfseries\large}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\renewcommand{\figurename}{그림}
+\renewcommand{\tablename}{표}
+\renewcommand{\refname}{참고문헌}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.6em}
+\newcommand{\pmv}[2]{$#1\pm#2$}
+
+\begin{document}
+
+\begin{center}
+{\sffamily\bfseries\LARGE 렌더링 우주}\\[6pt]
+{\sffamily\large 관측-렌더링 가정과 프라이몬 가스를 결합한\\ 시뮬레이션 우주의 장난감 모델}\\[8pt]
+{\small The Rendering Universe: A Toy Model Coupling Observation-as-Rendering to the Primon Gas}\\[12pt]
+{\small 2026년 12월 10일 \quad·\quad 사고실험 노트 (동료 심사 전)}
+\end{center}
+
+\vspace{4pt}
+\begin{quote}
+\small
+\textbf{\sffamily 초록}\quad
+본 노트는 ``관측된 것만 확정된다''는 직관을 게임 엔진의 렌더링으로 옮기고, 확정된 상태의 미시 구조를 소수로 조립하는 장난감 모델을 제안한다. 모델은 다섯 가정, 곧 (A1) 과거·현재·미래의 동시 존재, (A2) 미확정(0)과 확정(1)의 이진 상태, (A3) 관측 = 렌더링, (A4) 곡률이 확률분포를 만든다, (A5) 상태의 원자는 소수에서 출발하며, $64\times64$ 격자 위의 국소 규칙 일곱 개로 구현된다. 확정된 칸의 상태 $n$은 프라이몬 가스의 볼츠만 분포 $P(n)=n^{-\beta}/\zeta(\beta)$에서 추출되므로 리만 제타 함수가 곧 모델의 분배함수가 된다. 이 구성에서 시간의 화살, 측정에 의한 확정, 중력적 뭉침, 중력 시간 지연, 블랙홀, 란다우어 열이 별도의 가정 없이 규칙의 결과로 나타난다. 수치 실험(조건당 10회, 2{,}000틱)에서 곡률-확률 결합 $g$를 0에서 1로 올리자 블랙홀에 담긴 에너지 비율이 7.6\%에서 95.3\%로 늘고 관측자의 고유시간 비율 $\tau/t$는 0.568에서 0.401로 줄었다. 관측 범위 밖을 지우는 설정에서는 소거로 방출된 열이 남은 우주의 총 에너지의 약 4배였다. 아울러 제타 함수의 임계대 $0<\operatorname{Re}s<1$이 모델의 파동(0)–입자(1) 구간과 같은 범위라는 점, 암흑에너지를 렌더링된 진공의 유지비로 읽는 해석을 논의한다. 이 모델은 물리 이론이 아니라 사고실험이며, 검증 가능한 예측을 아직 내지 못한다.
+
+\smallskip
+\textbf{\sffamily 주제어}\quad 시뮬레이션 가설, 프라이몬 가스, 리만 제타 함수, 란다우어 원리, 엔트로피 중력, 셀룰러 오토마타
+\end{quote}
+
+\section{서론}
+
+양자 상태가 ``파동''일 때도 에너지를 갖는가라는 단순한 질문은 금세 세 갈래로 번진다. 첫째, 에너지가 정해진 값을 갖지 않는 중첩 상태에서도 기댓값은 존재하고 보존된다. 둘째, 에너지 연산자인 해밀토니안은 리만 가설의 힐베르트–폴리아 접근에서 ``제타 영점을 고유값으로 갖는 자기수반 연산자''라는 형태로 다시 등장한다. 셋째, 중력은 그 변화가 파동으로 전파되지만 그 자체는 시공간의 곡률이다.
+
+본 노트는 이 세 갈래를 하나의 그림으로 묶어 보려는 사고실험이다. 핵심 직관은 두 가지다. 하나는 게임 엔진이 시야 안의 물체만 그리듯 우주도 관측된 것만 확정(렌더링)한다는 것이고, 다른 하나는 확정된 상태가 더 쪼갤 수 없는 단위로 조립되며 그 단위가 정수론의 원자인 소수라는 것이다. 우리는 이 직관을 반박하거나 옹호하기보다, 그렇다고 가정하고 끝까지 밀었을 때 무엇이 따라 나오는지를 본다. 기여는 다음과 같다.
+
+\begin{itemize}
+\item 다섯 가정(A1–A5)을 명시하고 $64\times64$ 격자 위의 국소 규칙 일곱 개(R1–R7)로 구현했다.
+\item 확정 상태의 분포로 프라이몬 가스를 채택해 리만 제타 함수가 모델의 분배함수가 되도록 했다.
+\item 시간의 화살, 측정에 의한 확정, 중력적 뭉침, 시간 지연, 블랙홀, 란다우어 열이 규칙에서 나오는 과정을 정리했다.
+\item 곡률-확률 결합, 온도, 시간 지연, 관측 범위 밖 소거의 효과를 수치 실험으로 측정했다.
+\item 모델의 한계와 열린 문제를 명시했다.
+\end{itemize}
+
+\noindent 이 노트는 물리 이론의 주장이 아니다. 각 대응은 유비이며, 모델은 아직 실험으로 검증할 수 있는 예측을 내지 않는다.
+
+\section{배경}
+
+\subsection{양자 상태의 에너지}
+에너지 고유상태 $\phi_n$은 정해진 에너지 $E_n$을 갖는다. 일반 상태는
+\begin{equation}
+\psi(x,t)=\sum_n c_n\,\phi_n(x)\,e^{-iE_nt/\hbar}
+\end{equation}
+로 쓰이고, 에너지를 측정하면 확률 $|c_n|^2$로 $E_n$이 나온다. 기댓값 $\langle E\rangle=\sum_n|c_n|^2E_n$은 시간에 따라 보존된다. 식 (1)에서 각 성분의 위상 진동수 $\omega_n=E_n/\hbar$가 곧 에너지라는 점, 즉 파동의 진동수에 에너지가 새겨져 있다는 점이 이후 논의의 출발점이다.
+
+\subsection{힐베르트–폴리아 접근과 GUE}
+리만 제타 함수
+\begin{equation}
+\zeta(s)=\sum_{n=1}^{\infty}n^{-s}=\prod_{p}\bigl(1-p^{-s}\bigr)^{-1},\qquad \operatorname{Re}s>1
+\end{equation}
+의 비자명 영점 $\rho=\tfrac12+i\gamma$에 대해, 리만 가설은 모든 영점이 임계선 $\operatorname{Re}s=\tfrac12$ 위에 있다고 주장한다\,[1]. 힐베르트–폴리아 접근은 $\gamma$를 고유값으로 갖는 자기수반 연산자 $\hat H$가 있다면 $\gamma$가 실수여야 하므로 가설이 성립한다고 본다. 몽고메리는 영점 간격의 쌍상관이 $1-(\sin\pi u/\pi u)^2$임을 보였고\,[2], 다이슨은 이것이 가우스 유니터리 앙상블(GUE)의 고유값 통계와 같음을 알아보았다. 오들리즈코의 대규모 수치 계산이 이를 뒷받침했다\,[3]. GUE는 시간반전 대칭이 깨진 계의 통계이므로, 그런 연산자가 존재한다면 시간반전 대칭이 없는 계여야 한다. 베리–키팅의 $H=xp$\,[4]와 벤더–브로디–뮐러의 제안\,[5]이 그 후보로 연구되었다.
+
+2026년 11월 20일, 레벤트 알포게는 Claude와 함께 리만 가설과 디리클레 $L$-함수에 대한 일반화 리만 가설의 증명을 Lean 형식 증명으로 공개했고\,[6], Lean·Mathlib 커뮤니티가 이튿날 공동성명으로 형식 증명의 정확성을 인증했다\,[7]. 이 노트를 쓰는 시점에 해당 증명은 동료 심사 전이다. 보도된 증명 경로는 갈루아 표현과 보형성 승격(automorphy lifting) 같은 보형형식 계열의 도구이며 힐베르트–폴리아 연산자를 구성하지 않는다\,[7]. 따라서 ``영점 뒤의 해밀토니안''은 여전히 열린 문제다.
+
+\subsection{프라이몬 가스}
+쥘리아는 소수를 단일 입자 상태로 하는 이상 보스 기체를 생각했다\,[8]. 소수 $p$ 자리의 단일 입자 에너지를 $\varepsilon_p=\ln p$로 두면, 산술의 기본정리에 의해 자연수 $n=\prod_p p^{k_p}$는 자리 $p$에 $k_p$개의 입자가 있는 다입자 상태와 일대일로 대응하고, 그 에너지는 $E(n)=\sum_p k_p\ln p=\ln n$이다. 따라서 분배함수는
+\begin{equation}
+Z(\beta)=\sum_{n=1}^{\infty}e^{-\beta\ln n}=\sum_{n=1}^{\infty}n^{-\beta}=\zeta(\beta),\qquad\beta>1
+\end{equation}
+이다. 오일러 곱 (2)는 서로 독립인 소수 모드의 분배함수 $Z_p=(1-p^{-\beta})^{-1}$의 곱으로 읽히고, 각 모드의 평균 점유수와 계 전체의 평균 에너지는
+\begin{equation}
+\langle k_p\rangle=\frac{1}{p^{\beta}-1},\qquad
+\langle E\rangle=-\frac{\partial\ln Z}{\partial\beta}=-\frac{\zeta'(\beta)}{\zeta(\beta)}
+\end{equation}
+이다. $\beta\to1^{+}$에서 $\zeta(\beta)$가 발산하므로 이 기체에는 넘을 수 없는 하게도른 온도 $T=1$이 있다.
+
+\subsection{정보, 엔트로피, 에너지}
+섀넌 엔트로피 $H=-\sum_i p_i\log_2p_i$\,[9]와 깁스 엔트로피 $S=-k\sum_ip_i\ln p_i$는 상수배만 다르다. 란다우어 원리는 1비트를 지울 때 최소 $kT\ln2$의 열이 방출된다고 말하며\,[10], 2012년 실험으로 확인되었다\,[11]. 블랙홀 엔트로피 $S=kA/4\ell_P^2$는 담을 수 있는 정보량이 부피가 아니라 면적에 비례함을 보여 준다\,[12,\,13]. 베를린데는 중력을 정보의 분포에서 생기는 엔트로피 힘으로 해석했고\,[14], 정보에 질량을 부여하자는 가설도 제안되어 있다\,[15].
+
+\subsection{관련 아이디어}
+A1과 가장 가까운 것은 우주 파동함수에 시간 변수가 없는 휠러–디윗 방정식 $\hat H\Psi=0$\,[16]과, 시간이 부분계 사이의 얽힘에서 생긴다는 페이지–우터스 메커니즘\,[17]이다. A4와 가장 가까운 실제 제안은 중력이 중첩의 붕괴를 일으킨다는 디오시–펜로즈 모형\,[18]이며, 그 가장 단순한 형태는 그란사소 지하 실험에서 배제되었다\,[19]. 반대 방향으로는 얽힘이 시공간의 연결을 만든다는 ER=EPR\,[20]과 반 람스동크의 논의\,[21]가 있다. ``it from bit''\,[22]과 시뮬레이션 논증\,[23]은 모델 전체의 배경이고, 격자 우주의 흔적을 고에너지 우주선에서 찾자는 제안\,[24]은 시뮬레이션 가설을 검증 가능한 형태로 바꾼 드문 예다.
+
+\section{모델}
+
+\subsection{가정}
+\begin{description}[leftmargin=2.6em,style=nextline,itemsep=3pt]
+\item[A1] \textbf{시간의 동시 존재.} 과거·현재·미래는 모두 존재하며, 아직 확정되지 않은 부분은 중첩되어 있다. 시간의 흐름은 확정이 진행되는 순서다.
+\item[A2] \textbf{이진 상태.} 각 단위는 0(파동, 미확정) 또는 1(입자, 확정) 중 하나다.
+\item[A3] \textbf{관측 = 렌더링.} 0은 관측될 때만 1이 된다. 게임 엔진이 렌더 거리 안의 물체만 그리는 것과 같다.
+\item[A4] \textbf{곡률 $\to$ 확률.} 시공간 곡률은 어떤 0이 1이 될지, 그리고 어떤 상태로 확정될지의 확률분포를 만든다.
+\item[A5] \textbf{소수 원자.} 확정된 상태는 더 쪼갤 수 없는 단위로 조립되며, 그 단위는 소수다.
+\end{description}
+
+\subsection{상태 공간}
+격자 $\Lambda=\{0,\dots,63\}^2$의 칸 $i$는 $(s_i,n_i)$를 갖는다. $s_i\in\{0,1\}$이고, $n_i\in\mathbb N$은 $s_i=1$일 때만 정의된다. 칸의 에너지는 $E_i=\ln n_i$이며 $n_i=1$이면 빈 진공($E_i=0$)이다. 칸의 정보량은 $I_i=\log_2n_i=E_i/\ln2$이다. 관측자는 위치 $\mathbf o$와 렌더 거리 $R$을 갖는다. $n_i$가 $2^{53}$을 넘으면 정확한 값 대신 $E_i$와 47 이하 소수의 지수만 추적한다. 단위는 $k=1$, $E_0=1$로 둔다.
+
+\subsection{규칙}
+한 틱마다 다음을 차례로 적용한다.
+\begin{description}[leftmargin=2.6em,style=nextline,itemsep=3pt]
+\item[R1] \textbf{곡률.} 에너지장을 두 번 흐리게 한 장을 곡률로 쓴다. $B_r$은 반지름 $r=3$의 상자 평균 필터, $c=3$이다.
+\begin{equation}\kappa=c\,(B_r*B_r*E)\end{equation}
+\item[R2] \textbf{국소 시간.} 칸의 시간은 $u_i=1/(1+\alpha\kappa_i)$의 속도로 흐르고(블랙홀은 $u_i=0.02$), 관측자의 고유시간은 $\tau\leftarrow\tau+u_{\mathbf o}$로 쌓인다.
+\item[R3] \textbf{렌더링.} $|\mathbf x_i-\mathbf o|\le R$인 0 칸은 다음 확률로 1이 된다($p_0=0.06$).
+\begin{equation}p_i=\min\{1,\;p_0\,u_i\,(1+g\kappa_i)\}\end{equation}
+\item[R4] \textbf{상태 추출.} 확정되는 칸의 $n_i$는 국소 온도를 반영한 프라이몬 분포에서 뽑는다. 곡률이 큰 곳일수록 국소 온도가 높다. 추출에는 데브로이의 제타 분포 기각 표본법을 쓴다\,[30].
+\begin{equation}n_i\sim\frac{n^{-\beta_i}}{\zeta(\beta_i)},\qquad \beta_i=\max\Bigl\{1.03,\;1+\frac{\beta-1}{1+g\kappa_i}\Bigr\}\end{equation}
+\item[R5] \textbf{표류와 병합.} $E_i>0$인 입자는 확률 $m_0u_i$($m_0=0.3$)로 이동을 시도한다. 머무를 가중치는 3, 확정된 8방향 이웃 $q$로 갈 가중치는 $w_q=\exp\{1.5g(\kappa_q-\kappa_i)\}$이다. 도착한 칸에 입자가 있으면 $n_q\leftarrow n_q\,n_i$로 병합하고, 떠난 칸은 빈 진공이 된다. 병합은 소수 원자를 그대로 합치므로 에너지 $E_q+E_i$가 보존된다.
+\item[R6] \textbf{블랙홀.} $E_i>120$인 칸은 블랙홀이 된다. 블랙홀은 움직이지 않고 R2에 따라 시간이 거의 멈추며, 들어오는 입자를 병합한다.
+\item[R7] \textbf{소거(선택).} ``배그 모드''에서는 렌더 거리 밖의 확정 칸(블랙홀 제외)이 틱당 확률 0.03으로 0으로 돌아가며, 지워진 정보마다 다음 열을 기록한다.
+\begin{equation}Q_i=I_i\cdot T\ln2=E_i\,T\end{equation}
+\end{description}
+
+\begin{table}[H]
+\centering\small
+\caption{모델의 규칙과 물리 현상의 대응. 모두 유비이며, ``미구현''은 해석으로만 존재한다.}
+\begin{tabular}{@{}lll@{}}
+\toprule
+현상 & 모델에서의 대응 & 관련 물리 \\
+\midrule
+시간의 화살 & 0$\to$1의 비가역적 누적 (기록 모드) & 엔트로피 증가 \\
+측정에 의한 확정 & 렌더 거리 안에서만 0$\to$1 (R3) & 파동함수 붕괴 \\
+중력 & 곡률이 렌더 확률·국소 온도·표류를 편향 (R3–R5) & 엔트로피 중력\,[14] \\
+중력 시간 지연 & $u=1/(1+\alpha\kappa)$, 연산 부하 (R2) & 일반상대론 \\
+블랙홀 & 에너지가 임계치를 넘어 멈춘 칸 (R6) & 사건의 지평선 \\
+광속 & 틱당 최대 이동 1칸 & 인과 구조 \\
+정보 = 에너지 & $I=E/\ln2$, 소거 열 $T\ln2$ (R7) & 란다우어 원리\,[10] \\
+얽힘 & 공유된 메모리 주소 (미구현) & 비국소 상관 \\
+홀로그래피 & 겉면만 그리는 렌더링 (미구현) & 베켄슈타인–호킹\,[12] \\
+암흑에너지 & 렌더링된 진공의 유지비 (미구현) & 우주상수 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{해석}
+
+\subsection{시간과 측정}
+A1과 R3을 함께 보면 ``현재''는 0과 1의 경계면이다. 기록 모드에서 1은 0으로 돌아가지 않으므로 과거만 고정되고 기억할 수 있다. 측정이 결과를 확정하는 것은, 비용이 큰 1을 필요할 때만 계산하는 지연 평가(lazy evaluation)로 읽힌다. 렌더링 판정 권한이 하나의 서버에 있다고 보면 여러 관측자가 같은 결과를 보는 이유도 설명된다. 지연 선택 실험은 과거의 칸이 아직 0으로 남아 있다가 나중에 확정되는 경우에 해당한다.
+
+\subsection{중력과 시간 지연}
+R3–R5에서 곡률은 세 가지 일을 한다. 주변 0이 1이 될 확률을 올리고, 국소 온도를 올려 큰 $n$이 뽑히게 하고, 입자를 곡률이 높은 쪽으로 표류시킨다. 셋 모두 ``확정된 것이 주변을 더 확정되게 하는'' 양의 되먹임이며, 거시적으로는 끌어당기는 힘처럼 보인다. 동시에 R2는 에너지가 몰린 곳의 갱신을 늦추므로 중력 시간 지연이 정성적으로 재현된다. 블랙홀 쪽으로 떨어지는 입자가 지평선 근처에서 느려지는 것도 같은 규칙의 결과다.
+
+\subsection{리만 영점과 임계선}
+A2에서 파동을 0, 입자를 1로 두었다. 제타 함수의 비자명 영점이 놓일 수 있는 임계대는 $0<\operatorname{Re}s<1$로 정확히 이 구간이고, 리만 가설은 모든 영점이 그 한가운데인 $\operatorname{Re}s=\tfrac12$에 있다고 말한다. 모델의 언어로 이것은 소수 원자로 지은 계의 ``공명''들이 파동과 입자의 정확한 중간에서 균형을 이룬다는 진술이 된다. 이 대응은 수학적 동치가 아니라 유비이며, 2.2절의 증명 소식이 이 유비의 근거가 되지는 않는다.
+
+\subsection{정보 = 에너지}
+모델에서 칸의 에너지와 정보량은 $I=E/\ln2$로 같은 양이다. 렌더링은 정보를 만들면서 같은 양의 에너지를 만들고, 소거는 란다우어 원리에 따라 비트당 $T\ln2$의 열을 낸다. 따라서 ``정보 = 에너지''는 온도에 비례하는 환율 $T\ln2$를 사이에 둔 등가로 모델에 들어 있다.
+
+\subsection{암흑에너지}
+A1에서 과거는 지워지지 않으므로 확정된 칸은 계속 유지되어야 한다. 칸마다 일정한 유지 에너지 $\varepsilon_v$를 두면 그 밀도는 부피와 무관하게 일정하므로 우주상수와 같은 성질을 갖는다. 렌더링 영역이 넓어질수록 총 유지비가 늘어 결국 물질을 압도하는데, 이는 현재 우주 에너지의 약 68\%를 암흑에너지가 차지한다는 관측과 정성적으로 맞는다\,[29]. 소수 모드의 관점에서는 각 모드의 영점 에너지 $\tfrac12\ln p$를 모두 더하면 발산한다. 이는 양자장론의 진공 에너지 예측이 관측보다 약 $10^{120}$배 큰 우주상수 문제와 같은 구조다\,[28]. 카시미르 효과가 발산하는 모드 합을 $\zeta(-3)=1/120$을 이용한 정규화로 유한하게 계산하듯\,[27], 정규화 뒤에 남는 유한한 값을 ``작지만 0이 아닌'' 암흑에너지로 해석할 수 있다. 이 항은 현재 시뮬레이션에 구현되어 있지 않다.
+
+\section{수치 실험}
+
+\subsection{설정}
+기본값은 $\beta=2$, $R=9$, $g=1$, $\alpha=0.6$, 기록 모드다. 관측자는 무작위 목표점을 향해 틱당 0.35칸 이동한다. 각 조건을 독립적으로 10회 실행하고 $t=2{,}000$틱에서 측정했으며, 표의 값은 평균 $\pm$ 표준편차다. 시뮬레이션은 브라우저에서 실행되는 단일 HTML 파일로 구현했고\,[31], 같은 코드를 Node.js에서 실행해 수치를 얻었다.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig1.png}
+\caption{$t=2{,}000$틱의 시뮬레이션 상태($\beta=2$, $R=9$, $\alpha=0.6$). 파란 점은 미확정(0), 남색 칸은 빈 진공, 청록 칸은 입자(밝을수록 에너지가 큼), 붉은 고리는 블랙홀, 노란 점선은 관측자의 렌더 거리다. (a)~$g=0$, (b)~$g=1$, (c)~$g=1$에서 렌더 거리 밖을 지우는 배그 모드.}
+\end{figure}
+
+\subsection{표본 추출기 검증}
+R4의 추출기가 프라이몬 가스를 올바르게 재현하는지 $g=0$ 조건(곧 $\beta_i=\beta$)에서 $\beta$마다 400{,}000개 표본으로 확인했다(표 2, 그림 2). 진공 확률 $1/\zeta(\beta)$, 점유수와 평균 에너지 (4)가 대부분 상대오차 1\% 이내로 재현되었고, 가장 큰 차이는 드문 사건인 $\beta=3.2$의 $\langle k_3\rangle$(1.7\%)였다.
+
+\begin{table}[H]
+\centering\small
+\caption{추출기 검증: 측정값 / 이론값. 이론값은 $1/\zeta(\beta)$, $1/(p^\beta-1)$, $-\zeta'(\beta)/\zeta(\beta)$.}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$\beta$ & $P(n=1)$ & $\langle k_2\rangle$ & $\langle k_3\rangle$ & $\langle E\rangle$ \\
+\midrule
+1.25 & 0.2169 / 0.2176 & 0.7245 / 0.7255 & 0.3398 / 0.3392 & 3.468 / 3.467 \\
+2.00 & 0.6065 / 0.6079 & 0.3347 / 0.3333 & 0.1254 / 0.1250 & 0.5707 / 0.5700 \\
+3.20 & 0.8567 / 0.8571 & 0.1229 / 0.1221 & 0.0301 / 0.0306 & 0.1346 / 0.1344 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig2.png}
+\caption{(a) 프라이몬 가스의 분배함수 $\zeta(\beta)$와 표본에서 얻은 $1/P(n=1)$. (b) 평균 에너지 $-\zeta'(\beta)/\zeta(\beta)$와 표본 평균 $\ln n$. 각 점은 표본 400{,}000개, 점선은 하게도른 온도 $\beta=1$이다.}
+\end{figure}
+
+\subsection{곡률-확률 결합 $g$}
+$g=0$에서는 입자가 무작위 보행과 충돌로만 병합하므로 블랙홀이 평균 0.9개에 그쳤다(표 3, 그림 1a). $g=1$에서는 에너지의 95.3\%가 블랙홀에 모였고(그림 1b), $g=2$에서는 블랙홀이 141개로 늘었다. 관측자의 시간 비율 $\tau/t$는 0.568, 0.401, 0.112로 줄었다. 총 에너지도 1{,}683에서 6{,}526, 37{,}653으로 커졌는데, R3과 R4가 곡률이 큰 곳의 렌더링 확률과 국소 온도를 함께 올리기 때문이다. 즉 이 모델에서 렌더링은 에너지를 보존하지 않는다(6절).
+
+\begin{table}[H]
+\centering\small
+\caption{곡률-확률 결합 $g$의 효과($\beta=2$, $\alpha=0.6$, $t=2{,}000$, 10회).}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+$g$ & 블랙홀 수 & 블랙홀 에너지 비율(\%) & 자유 입자 수 & $\tau/t$ & 총 에너지 $\sum\ln n$ \\
+\midrule
+0 & \pmv{0.9}{1.1} & \pmv{7.6}{9.2} & \pmv{73.6}{14.4} & \pmv{0.568}{0.031} & \pmv{1{,}683}{113} \\
+1 & \pmv{20.6}{2.5} & \pmv{95.3}{3.2} & \pmv{23.5}{24.4} & \pmv{0.401}{0.044} & \pmv{6{,}526}{508} \\
+2 & \pmv{141.2}{20.5} & \pmv{93.5}{3.0} & \pmv{83.6}{42.6} & \pmv{0.112}{0.017} & \pmv{37{,}653}{4{,}760} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{온도 $\beta$}
+하게도른 온도에 가까운 $\beta=1.25$에서는 블랙홀이 174개 생기고 관측자의 시간이 우주 시간의 5.3\% 속도로 흘렀다(표 4). $\beta=3.2$에서는 블랙홀이 평균 1.5개였고 에너지의 34.4\%만 블랙홀에 있었다. 확정 칸 가운데 진공의 비율이 이론적 진공 확률(예: $\beta=2$에서 60.8\%)보다 훨씬 높은 것은 병합으로 비워진 칸이 진공으로 남기 때문이다.
+
+\begin{table}[H]
+\centering\small
+\caption{온도 $\beta$의 효과($g=1$, $\alpha=0.6$, $t=2{,}000$, 10회).}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+$\beta$ & 블랙홀 수 & 블랙홀 에너지 비율(\%) & $\tau/t$ & 총 에너지 & 확정 칸 중 진공(\%) \\
+\midrule
+1.25 & \pmv{174.2}{15.4} & \pmv{94.0}{2.5} & \pmv{0.053}{0.005} & \pmv{46{,}631}{3{,}552} & \pmv{91.8}{1.1} \\
+2.00 & \pmv{20.6}{2.5} & \pmv{95.3}{3.2} & \pmv{0.401}{0.044} & \pmv{6{,}526}{508} & \pmv{98.6}{0.2} \\
+3.20 & \pmv{1.5}{0.5} & \pmv{34.4}{14.8} & \pmv{0.792}{0.028} & \pmv{643}{81} & \pmv{99.3}{0.2} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{시간 지연 $\alpha$}
+$\alpha=0$이면 $\tau/t=0.995\pm0.003$으로 시간 지연이 거의 없었다. 남은 0.5\%는 관측자가 블랙홀 칸 위를 지날 때만 생긴다. $\alpha=0.6$에서는 $0.401\pm0.044$, $\alpha=1.5$에서는 $0.267\pm0.043$이었다. 블랙홀 수는 각각 $17.9\pm2.2$, $20.6\pm2.5$, $22.5\pm4.1$로 $\alpha$에 크게 의존하지 않았다.
+
+\subsection{관측 범위 밖 소거(배그 모드)}
+렌더 거리 밖을 지우면 $t=2{,}000$에서 확정 칸이 $389\pm15$개로 유지되었다(기록 모드 $2{,}850\pm203$). 지워진 정보는 $93{,}541\pm13{,}579$비트, 방출된 열은 $32{,}419\pm4{,}706$으로, 남아 있는 총 에너지 $8{,}030\pm1{,}489$의 약 4배였다. 이 모델에서는 보지 않는 우주를 지우는 데 드는 열이 남은 우주 전체의 에너지보다 크다. 블랙홀은 소거 대상이 아니므로 에너지의 $51.9\pm7.5$\%가 블랙홀에 남았다(그림 1c).
+
+\section{한계와 열린 문제}
+\begin{enumerate}
+\item \textbf{이진화.} A2는 실제 양자역학과 다르다. 경로 구별도 $D$와 간섭 가시도 $V$는 $D^2+V^2\le1$을 따르며 연속적인 중간 상태가 존재한다\,[25,\,26]. 본 모델은 이를 의도적으로 단순화했다.
+\item \textbf{보른 규칙의 부재.} 확률 $|\psi|^2$과 0$\to$1 전이 규칙의 근거가 없다. R3의 확률은 가정이지 유도된 것이 아니다.
+\item \textbf{에너지 비보존.} 렌더링은 $E=\ln n$을 무에서 만든다. 소거 열과 함께 에너지 수지를 닫는 규칙이 필요하다.
+\item \textbf{대칭.} 격자와 고정된 틱은 로런츠 대칭을 깬다. 격자 우주의 흔적을 찾자는 제안\,[24]이 있지만 본 모델의 매개변수와는 연결되지 않는다.
+\item \textbf{미구현 항.} 얽힘, 홀로그래피, 암흑에너지는 해석으로만 존재한다.
+\item \textbf{반증 가능성.} 시뮬레이션 가설은 현재 형태로 반증할 수 없다\,[23]. 본 모델도 관측 가능한 양에 대한 예측을 아직 내지 않는다.
+\item \textbf{매개변수.} $p_0$, $m_0$, $c$, $r$, 블랙홀 임계 에너지 120은 시각적 가독성을 기준으로 고른 임의값이다.
+\end{enumerate}
+
+\section{결론}
+관측을 렌더링으로, 상태의 원자를 소수로 놓는 두 직관만으로 시간의 비대칭, 중력적 뭉침, 시간 지연, 블랙홀, 정보-에너지 등가가 하나의 장난감 우주 안에서 함께 나타났다. 프라이몬 가스를 상태 분포로 쓰면 리만 제타 함수가 그 우주의 분배함수가 되고, 하게도른 온도 $\beta=1$에 가까워질수록 블랙홀이 폭증하는 등 온도에 따라 우주의 모습이 크게 바뀌었다. 다음 단계는 에너지 수지를 닫는 렌더링·소거 규칙, 암흑에너지 유지비 항의 구현, 그리고 이 모델이 관측 가능한 무엇을 예측하는지 찾는 일이다.
+
+\subsection*{감사의 글}
+본 노트의 문헌 정리, 시뮬레이션 구현, 수치 실험과 원고 작성에 Anthropic의 Claude를 사용했다. 가정 A1–A5와 핵심 착상은 저자의 것이다.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{r1} B. Riemann, ``Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse,'' \textit{Monatsberichte der Berliner Akademie} (1859).
+\bibitem{r2} H. L. Montgomery, ``The pair correlation of zeros of the zeta function,'' \textit{Proc. Symp. Pure Math.} \textbf{24}, 181–193 (1973).
+\bibitem{r3} A. M. Odlyzko, ``On the distribution of spacings between zeros of the zeta function,'' \textit{Math. Comp.} \textbf{48}, 273–308 (1987).
+\bibitem{r4} M. V. Berry and J. P. Keating, ``$H=xp$ and the Riemann zeros,'' in \textit{Supersymmetry and Trace Formulas: Chaos and Disorder}, Kluwer/Plenum, 355–367 (1999).
+\bibitem{r5} C. M. Bender, D. C. Brody and M. P. Müller, ``Hamiltonian for the zeros of the Riemann zeta function,'' \textit{Phys. Rev. Lett.} \textbf{118}, 130201 (2017).
+\bibitem{r6} L. Alpöge (with Claude), Lean formalization of the Riemann hypothesis and Dirichlet GRH, original release, 20 Nov. 2026. \url{https://github.com/homeowmorphism/riemann-hypothesis-original}
+\bibitem{r7} TechCrunch, ``AI claimed a solution to the 167-year-old Riemann hypothesis, and a human did too,'' 20 Nov. 2026. \url{https://techcrunch.com/2026/11/20/ai-claimed-a-solution-to-the-167-year-old-riemann-hypothesis-and-a-human-did-too/}; 톱스타뉴스, Lean·Mathlib 커뮤니티 공동성명 보도 (2026). \url{https://www.topstarnews.net/news/articleView.html?idxno=16282677}
+\bibitem{r8} B. Julia, ``Statistical theory of numbers,'' in \textit{Number Theory and Physics}, Springer Proc. Phys. \textbf{47}, 276–293 (1990).
+\bibitem{r9} C. E. Shannon, ``A mathematical theory of communication,'' \textit{Bell Syst. Tech. J.} \textbf{27}, 379–423 (1948).
+\bibitem{r10} R. Landauer, ``Irreversibility and heat generation in the computing process,'' \textit{IBM J. Res. Dev.} \textbf{5}, 183–191 (1961).
+\bibitem{r11} A. Bérut \textit{et al.}, ``Experimental verification of Landauer's principle linking information and thermodynamics,'' \textit{Nature} \textbf{483}, 187–189 (2012).
+\bibitem{r12} J. D. Bekenstein, ``Black holes and entropy,'' \textit{Phys. Rev. D} \textbf{7}, 2333 (1973).
+\bibitem{r13} S. W. Hawking, ``Particle creation by black holes,'' \textit{Commun. Math. Phys.} \textbf{43}, 199–220 (1975).
+\bibitem{r14} E. Verlinde, ``On the origin of gravity and the laws of Newton,'' \textit{JHEP} \textbf{2011}(4), 029 (2011).
+\bibitem{r15} M. M. Vopson, ``The mass-energy-information equivalence principle,'' \textit{AIP Advances} \textbf{9}, 095206 (2019).
+\bibitem{r16} B. S. DeWitt, ``Quantum theory of gravity. I. The canonical theory,'' \textit{Phys. Rev.} \textbf{160}, 1113 (1967).
+\bibitem{r17} D. N. Page and W. K. Wootters, ``Evolution without evolution,'' \textit{Phys. Rev. D} \textbf{27}, 2885 (1983).
+\bibitem{r18} R. Penrose, ``On gravity's role in quantum state reduction,'' \textit{Gen. Rel. Grav.} \textbf{28}, 581–600 (1996).
+\bibitem{r19} S. Donadi \textit{et al.}, ``Underground test of gravity-related wave function collapse,'' \textit{Nature Physics} \textbf{17}, 74–78 (2021).
+\bibitem{r20} J. Maldacena and L. Susskind, ``Cool horizons for entangled black holes,'' \textit{Fortschr. Phys.} \textbf{61}, 781 (2013).
+\bibitem{r21} M. Van Raamsdonk, ``Building up spacetime with quantum entanglement,'' \textit{Gen. Rel. Grav.} \textbf{42}, 2323 (2010).
+\bibitem{r22} J. A. Wheeler, ``Information, physics, quantum: the search for links,'' in \textit{Complexity, Entropy, and the Physics of Information}, Addison-Wesley (1990).
+\bibitem{r23} N. Bostrom, ``Are we living in a computer simulation?,'' \textit{Phil. Q.} \textbf{53}, 243–255 (2003).
+\bibitem{r24} S. R. Beane, Z. Davoudi and M. J. Savage, ``Constraints on the universe as a numerical simulation,'' \textit{Eur. Phys. J. A} \textbf{50}, 148 (2014).
+\bibitem{r25} B.-G. Englert, ``Fringe visibility and which-way information: an inequality,'' \textit{Phys. Rev. Lett.} \textbf{77}, 2154 (1996).
+\bibitem{r26} D. M. Greenberger and A. Yasin, ``Simultaneous wave and particle knowledge in a neutron interferometer,'' \textit{Phys. Lett. A} \textbf{128}, 391 (1988).
+\bibitem{r27} H. B. G. Casimir, ``On the attraction between two perfectly conducting plates,'' \textit{Proc. K. Ned. Akad. Wet.} \textbf{51}, 793 (1948).
+\bibitem{r28} S. Weinberg, ``The cosmological constant problem,'' \textit{Rev. Mod. Phys.} \textbf{61}, 1 (1989).
+\bibitem{r29} Planck Collaboration, ``Planck 2018 results. VI. Cosmological parameters,'' \textit{Astron. Astrophys.} \textbf{641}, A6 (2020).
+\bibitem{r30} L. Devroye, \textit{Non-Uniform Random Variate Generation}, Springer (1986).
+\bibitem{r31} ``렌더링 우주'' 인터랙티브 시뮬레이션과 실험 코드 (2026). \url{https://sihoon-0077.github.io/universe-is-rendering/}, \url{https://github.com/sihoon-0077/universe-is-rendering}
+\end{thebibliography}
+
+\end{document}
