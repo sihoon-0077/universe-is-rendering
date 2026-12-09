@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>렌더링 우주</title>
-<meta name="claude:search" content="관측된 칸만 0에서 1로 렌더링되고, 확정된 칸의 상태가 소수로 조립되는 가상의 우주를 돌려 보는 인터랙티브 시뮬레이션. 관측자의 렌더 원을 움직이고 온도, 중력, 시간 지연을 조절하면 입자가 뭉치고 블랙홀이 생기며 정보량과 에너지가 함께 집계된다. 남색 바탕 격자 위에 노란 점선 원이 게임의 시야 원처럼 떠 있고, 아래에 제타 함수 분배함수 곡선과 소수 원자 막대가 있다. 아래에는 이 우주를 설계한다면 따랐을 아홉 가지 원칙이 정리돼 있다. 프라이몬 가스, 셀룰러 오토마타, 시뮬레이션 가설 장난감.">
+<meta name="claude:search" content="관측된 칸만 0에서 1로 렌더링되고, 확정된 칸의 상태가 소수로 조립되는 가상의 우주를 돌려 보는 인터랙티브 시뮬레이션. 관측자의 렌더 원을 움직이고 온도, 중력, 시간 지연을 조절하면 입자가 뭉치고 블랙홀이 생기며 정보량과 에너지가 함께 집계된다. 남색 바탕 격자 위에 노란 점선 원이 게임의 시야 원처럼 떠 있고, 아래에 제타 함수 분배함수 곡선과 소수 원자 막대가 있다. 아래에는 암흑에너지와 암흑물질을 이 모델로 읽은 해석과, 이 우주를 설계한다면 따랐을 아홉 가지 원칙이 정리돼 있다. 프라이몬 가스, 셀룰러 오토마타, 시뮬레이션 가설 장난감.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -175,6 +175,50 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   <li><b>정보 = 에너지.</b> 정보량 Σ log₂ n 비트는 에너지 Σ ln n을 ln 2로 나눈 값이에요. 배그 모드에서 지운 비트마다 T·ln 2의 열이 나와요(란다우어 원리, k = 1).</li>
  </ol>
  <p class="foot">단위는 k = 1, 에너지 단위 E₀ = 1로 둔 임의 단위예요. n이 2⁵³을 넘으면 정확한 값 대신 에너지와 작은 소수 원자만 추적해요.</p>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<style>
+.dk{display:grid;gap:16px;margin-top:14px}
+@media(min-width:800px){.dk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.dk h3{margin:0 0 6px;font:800 19px/1.2 "Red Hat Display","Noto Sans KR",sans-serif}
+.dk p{margin:0 0 8px}
+.dk .note{font-size:14px;color:var(--mute)}
+.dmt{border-collapse:collapse;width:100%;margin:10px 0 8px;font-variant-numeric:tabular-nums}
+.dmt th,.dmt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.dmt th{font-weight:500;color:var(--mute);font-size:14px}
+.dmt th:first-child,.dmt td:first-child{text-align:left}
+.dmt tr.hl td{color:var(--acc);font-weight:700}
+</style>
+<div class="wrap">
+ <h2 style="font-size:clamp(22px,2.6vw,28px)">밀어내는 것과 끌어당기는 것: 암흑에너지와 암흑물질</h2>
+ <div class="dk">
+  <div class="box">
+   <h3>암흑에너지 = 렌더링된 진공의 유지비</h3>
+   <p>과거는 지워지지 않으니 확정된 칸마다 유지비가 들어요. 그 밀도는 부피와 상관없이 일정해서 우주상수와 같은 성질이고, 렌더링 영역이 넓어질수록 결국 물질을 압도해요.</p>
+   <p>소수 자리마다 남는 영점 에너지 ½ ln p를 다 더하면 무한대로 발산해요. 진공 에너지 예측이 관측보다 10¹²⁰배 큰 우주상수 문제와 같은 구조예요. 카시미르 효과처럼 제타로 정규화하고 남는 값이 '작지만 0은 아닌' 암흑에너지예요.</p>
+   <p class="note">이 항은 아직 시뮬레이션에 구현돼 있지 않아요.</p>
+  </div>
+  <div class="box">
+   <h3>암흑물질 = 그려지지 않는 히트박스</h3>
+   <p>작은 소수는 연결 그래프(화학)를 이루고 빛과 상호작용해요. 큰 소수는 에너지 ln p로 곡률, 즉 중력은 만들지만 화학 그래프에 끼지 못해서 보이지 않아요. 빛을 못 내니 식지 못하고, 원반으로 가라앉지 못한 채 은하 주변에 둥근 헤일로로 남아요. 위 원자 막대의 '47 초과' 칸이 후보예요.</p>
+   <p class="note">실제 암흑물질은 우주 질량의 약 85%지만 직접 검출된 적은 없어요. 2026년 9월 LZ 실험이 배경으로 설명되지 않는 사건 하나를 보고했지만, 발견 기준에는 못 미쳐요.</p>
+  </div>
+ </div>
+ <div class="box" style="margin-top:16px">
+  <h3 style="margin:0;font:800 19px/1.2 'Red Hat Display','Noto Sans KR',sans-serif">47보다 큰 소수가 담는 에너지 비율</h3>
+  <div class="scroll"><table class="dmt">
+   <thead><tr><th>β</th><th>이론값</th><th>이 페이지의 추출기</th></tr></thead>
+   <tbody>
+    <tr><td>2</td><td>3.3%</td><td>3.3%</td></tr>
+    <tr><td>1.25</td><td>42.0%</td><td>42.0%</td></tr>
+    <tr><td>1.1</td><td>70.5%</td><td>68.0%</td></tr>
+    <tr class="hl"><td>1.046</td><td>85.1%</td><td>76.9%</td></tr>
+   </tbody>
+  </table></div>
+  <p class="note" style="margin:0;font-size:14px;color:var(--mute)">이론값은 하게도른 온도 바로 위인 β ≈ 1.046에서 실제 암흑물질 비율과 같은 85%가 돼요. 이 페이지의 추출기는 n을 2⁵³까지만 다뤄서 β → 1에서 큰 소수 몫을 덜 세고, 온도 슬라이더도 1.1까지만 내려가요. 기준 47은 임의로 고른 값이라 의미를 두면 안 되는 숫자 맞추기예요. 표본은 β마다 40만 개예요.</p>
+ </div>
 </div>
 </section>
 

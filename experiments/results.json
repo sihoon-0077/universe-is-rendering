@@ -1,18 +1,108 @@
 {
  "note": "paper/rendering-universe.pdf 표 2~4에 쓴 실제 실행 결과 (node exp.js 1회 출력). 난수 시드가 고정돼 있지 않아 재실행하면 값이 조금씩 달라진다.",
  "sampler_validation_400k": {
-  "1.25": {"P1": 0.2169275, "P1_theory": 0.217622560389539, "meanE": 3.4680630158235073, "meanE_theory": 3.4666544812447624, "k2": 0.724475, "k2_theory": 0.7254713265663632, "k3": 0.3398325, "k3_theory": 0.33918747869734034},
-  "2": {"P1": 0.60651, "P1_theory": 0.6079271027219199, "meanE": 0.5707333635395546, "meanE_theory": 0.5699609930945329, "k2": 0.33465, "k2_theory": 0.3333333333333333, "k3": 0.125385, "k3_theory": 0.125},
-  "3.2": {"P1": 0.85674, "P1_theory": 0.8570644697726695, "meanE": 0.13461881633054484, "meanE_theory": 0.13436057676132693, "k2": 0.12288, "k2_theory": 0.12210628198221735, "k3": 0.030115, "k3_theory": 0.030642197299106687}
+  "1.25": {
+   "P1": 0.2169275,
+   "P1_theory": 0.217622560389539,
+   "meanE": 3.4680630158235073,
+   "meanE_theory": 3.4666544812447624,
+   "k2": 0.724475,
+   "k2_theory": 0.7254713265663632,
+   "k3": 0.3398325,
+   "k3_theory": 0.33918747869734034
+  },
+  "2": {
+   "P1": 0.60651,
+   "P1_theory": 0.6079271027219199,
+   "meanE": 0.5707333635395546,
+   "meanE_theory": 0.5699609930945329,
+   "k2": 0.33465,
+   "k2_theory": 0.3333333333333333,
+   "k3": 0.125385,
+   "k3_theory": 0.125
+  },
+  "3.2": {
+   "P1": 0.85674,
+   "P1_theory": 0.8570644697726695,
+   "meanE": 0.13461881633054484,
+   "meanE_theory": 0.13436057676132693,
+   "k2": 0.12288,
+   "k2_theory": 0.12210628198221735,
+   "k3": 0.030115,
+   "k3_theory": 0.030642197299106687
+  }
  },
  "t2000_10runs_mean_sd": {
-  "g0": {"black_holes": "0.9 ± 1.1", "bh_energy_pct": "7.6 ± 9.2", "free_particles": "73.6 ± 14.4", "tau_over_t": "0.568 ± 0.031", "rendered": "2984 ± 194", "energy": "1683 ± 113"},
-  "g1": {"black_holes": "20.6 ± 2.5", "bh_energy_pct": "95.3 ± 3.2", "free_particles": "23.5 ± 24.4", "tau_over_t": "0.401 ± 0.044", "rendered": "2850 ± 203", "energy": "6526 ± 508", "vacuum_pct": "98.6 ± 0.2"},
-  "g2": {"black_holes": "141.2 ± 20.5", "bh_energy_pct": "93.5 ± 3.0", "free_particles": "83.6 ± 42.6", "tau_over_t": "0.112 ± 0.017", "rendered": "3104 ± 269", "energy": "37653 ± 4760"},
-  "beta1.25": {"black_holes": "174.2 ± 15.4", "bh_energy_pct": "94.0 ± 2.5", "tau_over_t": "0.053 ± 0.005", "energy": "46631 ± 3552", "vacuum_pct": "91.8 ± 1.1"},
-  "beta3.2": {"black_holes": "1.5 ± 0.5", "bh_energy_pct": "34.4 ± 14.8", "tau_over_t": "0.792 ± 0.028", "energy": "643 ± 81", "vacuum_pct": "99.3 ± 0.2"},
-  "alpha0": {"tau_over_t": "0.995 ± 0.003", "black_holes": "17.9 ± 2.2"},
-  "alpha1.5": {"tau_over_t": "0.267 ± 0.043", "black_holes": "22.5 ± 4.1"},
-  "pubg_mode": {"rendered": "389 ± 15", "black_holes": "17.3 ± 4.1", "erased_bits": "93541 ± 13579", "landauer_heat": "32419 ± 4706", "energy": "8030 ± 1489", "bh_energy_pct": "51.9 ± 7.5"}
+  "g0": {
+   "black_holes": "0.9 ± 1.1",
+   "bh_energy_pct": "7.6 ± 9.2",
+   "free_particles": "73.6 ± 14.4",
+   "tau_over_t": "0.568 ± 0.031",
+   "rendered": "2984 ± 194",
+   "energy": "1683 ± 113"
+  },
+  "g1": {
+   "black_holes": "20.6 ± 2.5",
+   "bh_energy_pct": "95.3 ± 3.2",
+   "free_particles": "23.5 ± 24.4",
+   "tau_over_t": "0.401 ± 0.044",
+   "rendered": "2850 ± 203",
+   "energy": "6526 ± 508",
+   "vacuum_pct": "98.6 ± 0.2"
+  },
+  "g2": {
+   "black_holes": "141.2 ± 20.5",
+   "bh_energy_pct": "93.5 ± 3.0",
+   "free_particles": "83.6 ± 42.6",
+   "tau_over_t": "0.112 ± 0.017",
+   "rendered": "3104 ± 269",
+   "energy": "37653 ± 4760"
+  },
+  "beta1.25": {
+   "black_holes": "174.2 ± 15.4",
+   "bh_energy_pct": "94.0 ± 2.5",
+   "tau_over_t": "0.053 ± 0.005",
+   "energy": "46631 ± 3552",
+   "vacuum_pct": "91.8 ± 1.1"
+  },
+  "beta3.2": {
+   "black_holes": "1.5 ± 0.5",
+   "bh_energy_pct": "34.4 ± 14.8",
+   "tau_over_t": "0.792 ± 0.028",
+   "energy": "643 ± 81",
+   "vacuum_pct": "99.3 ± 0.2"
+  },
+  "alpha0": {
+   "tau_over_t": "0.995 ± 0.003",
+   "black_holes": "17.9 ± 2.2"
+  },
+  "alpha1.5": {
+   "tau_over_t": "0.267 ± 0.043",
+   "black_holes": "22.5 ± 4.1"
+  },
+  "pubg_mode": {
+   "rendered": "389 ± 15",
+   "black_holes": "17.3 ± 4.1",
+   "erased_bits": "93541 ± 13579",
+   "landauer_heat": "32419 ± 4706",
+   "energy": "8030 ± 1489",
+   "bh_energy_pct": "51.9 ± 7.5"
+  }
+ },
+ "dark_matter_energy_share_p_gt_47": {
+  "note": "47보다 큰 소수가 담는 평균 에너지 비율. theory = dark_matter_theory.py, sampler = dark_matter.js (β마다 400,000개, n ≤ 2^53).",
+  "theory": {
+   "2": "3.3%",
+   "1.25": "42.0%",
+   "1.1": "70.5%",
+   "1.046": "85.1%"
+  },
+  "sampler": {
+   "2": "3.3%",
+   "1.25": "42.0%",
+   "1.1": "68.0%",
+   "1.046": "76.9%"
+  },
+  "beta_for_85pct": 1.0465
  }
 }
