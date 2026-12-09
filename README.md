@@ -6,7 +6,7 @@
 배그처럼 **관측된 것만 렌더링되는 우주**를, **소수를 원자로 삼아** 직접 짜서 돌려봤다.
 그랬더니 리만 제타 함수가 그 우주의 분배함수가 되고, 중력·시간 지연·블랙홀이 규칙에서 저절로 튀어나왔다.
 
-**[▶ 브라우저에서 우주 돌려보기](https://sihoon-0077.github.io/universe-is-rendering/)** · **[논문 PDF (10쪽)](paper/rendering-universe.pdf)** · **[실험 코드](experiments/)**
+**[▶ 브라우저에서 우주 돌려보기](https://sihoon-0077.github.io/universe-is-rendering/)** · **[논문 PDF (11쪽)](paper/rendering-universe.pdf)** · **[실험 코드](experiments/)**
 
 > 이건 물리 이론이 아니다. "그렇다고 치고 끝까지 밀어보면 뭐가 나오나"를 본 **사고실험이자 장난감 모델**이다. 모든 대응은 유비이고, 아직 실험으로 검증할 수 있는 예측은 없다.
 
@@ -96,7 +96,7 @@
 
 ```
 index.html                     브라우저 시뮬레이션 (GitHub Pages로 실행)
-paper/rendering-universe.pdf   사고실험 노트 (한국어, 10쪽)
+paper/rendering-universe.pdf   사고실험 노트 (한국어, 11쪽)
 paper/rendering-universe.tex   XeLaTeX 원고 + 그림
 experiments/                   논문 수치 재현 코드
 ```
