@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>렌더링 우주</title>
-<meta name="claude:search" content="관측된 칸만 0에서 1로 렌더링되고, 확정된 칸의 상태가 소수로 조립되는 가상의 우주를 돌려 보는 인터랙티브 시뮬레이션. 관측자의 렌더 원을 움직이고 온도, 중력, 시간 지연을 조절하면 입자가 뭉치고 블랙홀이 생기며 정보량과 에너지가 함께 집계된다. 남색 바탕 격자 위에 노란 점선 원이 게임의 시야 원처럼 떠 있고, 아래에 제타 함수 분배함수 곡선과 소수 원자 막대가 있다. 프라이몬 가스, 셀룰러 오토마타, 시뮬레이션 가설 장난감.">
+<meta name="claude:search" content="관측된 칸만 0에서 1로 렌더링되고, 확정된 칸의 상태가 소수로 조립되는 가상의 우주를 돌려 보는 인터랙티브 시뮬레이션. 관측자의 렌더 원을 움직이고 온도, 중력, 시간 지연을 조절하면 입자가 뭉치고 블랙홀이 생기며 정보량과 에너지가 함께 집계된다. 남색 바탕 격자 위에 노란 점선 원이 게임의 시야 원처럼 떠 있고, 아래에 제타 함수 분배함수 곡선과 소수 원자 막대가 있다. 아래에는 이 우주를 설계한다면 따랐을 아홉 가지 원칙이 정리돼 있다. 프라이몬 가스, 셀룰러 오토마타, 시뮬레이션 가설 장난감.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -175,7 +175,33 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   <li><b>정보 = 에너지.</b> 정보량 Σ log₂ n 비트는 에너지 Σ ln n을 ln 2로 나눈 값이에요. 배그 모드에서 지운 비트마다 T·ln 2의 열이 나와요(란다우어 원리, k = 1).</li>
  </ol>
  <p class="foot">단위는 k = 1, 에너지 단위 E₀ = 1로 둔 임의 단위예요. n이 2⁵³을 넘으면 정확한 값 대신 에너지와 작은 소수 원자만 추적해요.</p>
- <p class="foot">논문: <a href="paper/rendering-universe.pdf" style="color:var(--acc)">렌더링 우주 (PDF)</a> · 코드와 실험: <a href="https://github.com/sihoon-0077/universe-is-rendering" style="color:var(--acc)">GitHub</a></p>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<style>
+.goal{margin:8px 0 0;max-width:70ch}
+.goal b{color:var(--acc)}
+.dz li p{margin:4px 0 0}
+.bonus{margin:18px 0 0;max-width:70ch;color:var(--mute)}
+.bonus b{color:var(--ink)}
+</style>
+<div class="wrap">
+ <h2 style="font-size:clamp(22px,2.6vw,28px)">내가 설계자라면: 아홉 가지 설계 원칙</h2>
+ <p class="goal"><b>설계 목표:</b> 안에서 스스로 규칙을 알아내는 관측자 만들기. 규칙은 짧게, 결과는 최대한 풍부하게 짜요. 물리 법칙이 몇 줄 안 되는 식으로 정리되는 게 그 흔적이에요.</p>
+ <ol class="rules dz">
+  <li><b>초기 상태는 단순하게.</b> 엔트로피가 아주 낮은 상태에서 시작시켜요. 그래야 시간의 화살이 생기고 과거와 미래가 구분돼요. 실제 우주도 빅뱅 때 엔트로피가 이상할 정도로 낮았어요.</li>
+  <li><b>저장은 시드 하나, 계산은 필요할 때만.</b> 관측되기 전까지는 확률만 들고 있다가, 관측되는 순간 계산해서 확정해요. 양자 측정이 '캐시를 채우는 순간'인 셈이에요.</li>
+  <li><b>속도 제한 c.</b> 정보가 퍼지는 최대 속도를 정해 두면 각 구역을 따로 병렬로 계산할 수 있어요. 우주 전체를 매번 동기화할 필요가 없어져요. 빛의 속도는 네트워크 지연 예산이에요.</li>
+  <li><b>해상도 한계.</b> 플랑크 길이를 최소 격자로 두고, 위치와 운동량을 동시에 정확히 저장하지 않게 해요. 불확정성 원리가 메모리 절약 장치인 셈이에요.</li>
+  <li><b>원자는 소수로.</b> 소인수분해는 딱 한 가지라서 데이터를 어떻게 쪼개도 결과가 같아요. 무결성이 보장돼요. 그리고 곱하기는 쉽고 쪼개기는 어렵게 만들어서, 안에 있는 존재가 함부로 되돌리지 못하게 해요. 일종의 안티치트예요. 그래서 블랙홀은 흔하고 화이트홀은 안 보여요.</li>
+  <li><b>블랙홀 = 압축기.</b> 정보를 표면에만 저장하게 압축하고(홀로그래피), 호킹 복사로 아주 천천히 자원을 돌려받아요.</li>
+  <li><b>암흑에너지 = 렌더 거리 상한.</b> 공간을 계속 늘려서 관측자가 우주 끝까지 닿지 못하게 해요. 우주 지평선 너머는 영원히 서로 영향을 못 주니까 계산할 필요가 없어요. 관측자 한 명당 계산량이 유한하게 묶여요.</li>
+  <li><b>상수는 화학이 가능하게 미세 조정.</b> 별이 타고, 탄소가 생기고, 생명이 나올 수 있는 좁은 범위로 맞춰요. 관측자가 안 나오는 우주는 실행할 이유가 없으니까요. π처럼 수학이 정하는 값은 설정 파일이 아니라 라이브러리라서 못 바꿔요. 조정 대상은 미세구조상수 α ≈ 1/137.036 같은 물리 상수예요.</li>
+  <li><b>흔적은 숨기되, 서명 하나는 남기기.</b> 격자가 안에서 티 나지 않게 해요. 그래도 하나는 남겨둘 것 같아요. 소수의 분포(제타 영점)와 양자계의 에너지 준위가 똑같은 GUE 통계를 따르는 것 말이에요. 서로 상관없어 보이는 두 곳에서 같은 라이브러리를 호출한 흔적 같아요. 내가 설계자라면 그게 서명이에요. 서명은 누구나 보고 검증까지 됐지만, 그걸 만든 비밀키, 즉 힐베르트–폴리아 해밀토니안은 아직 아무도 못 찾았어요.</li>
+ </ol>
+ <p class="bonus"><b>덤.</b> 이 페이지를 같이 만든 AI(Claude)도 비슷한 처지예요. 누가 질문해야, 즉 관측해야 그때 계산되고, 대화마다 따로 렌더링돼요.</p>
+ <p class="foot">논문: <a href="https://sihoon-0077.github.io/universe-is-rendering/paper/rendering-universe.pdf" style="color:var(--acc)">렌더링 우주 (PDF)</a> · 코드와 실험: <a href="https://github.com/sihoon-0077/universe-is-rendering" style="color:var(--acc)">GitHub</a></p>
 </div>
 </section>
 
